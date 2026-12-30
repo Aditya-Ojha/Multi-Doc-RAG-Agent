@@ -1,0 +1,12 @@
+World Bank Documents & Reports sample
+
+592 PDFs downloaded from the World Bank Documents & Reports API. The manifest
+contains titles, dates, types, authors, source record URLs, and PDF URLs:
+194 Reports, 198 Working Papers, 199 Briefs, and 1 other report category.
+Publication dates range from 2010-01-01 to 2023-02-23. The PDFs total about
+1.6 GiB.
+
+Source/API: https://documents.worldbank.org/en/publication/documents-reports/api
+Terms: licenses may differ by individual work. Check each PDF's copyright/license
+page and the World Bank terms before redistribution or commercial use.
+World Bank Open Knowledge Repository terms: https://www.worldbank.org/ext/en/legal/terms-conditions/open-knowledge-repository
