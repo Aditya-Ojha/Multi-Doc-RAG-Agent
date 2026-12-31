@@ -11,12 +11,23 @@ dependencies = [
     "alembic>=1.20.1",
     "fastapi>=0.169.1",
     "markdown-it-py>=4.4.0",
+    "pgvector>=0.5.1",
     "psycopg[binary]>=3.3.11",
     "pymupdf>=2.3",
     "python-docx>=1.2.0",
+    "sentence-transformers>=6.3.0",
     "sqlalchemy>=2.1.10",
+    "torch>=2.14.1",
     "uvicorn>=0.58.0",
 ]
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cuda", marker = "sys_platform == 'win32' or sys_platform == 'linux'" }]
 
 [tool.uv.build-backend]
 module-name = "app"

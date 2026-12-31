@@ -111,6 +111,15 @@ def test_clean_text_normalizes_whitespace_and_broken_lines():
     assert TextCleaner().clean_text("A\u00adB  C") == "AB C"
 
 
+def test_nul_characters_are_replaced_in_text_and_section_names():
+    block = Block("National\x00\x00level", section_path=("Local\x00level",))
+
+    cleaned = clean_blocks((block,))[0]
+
+    assert cleaned.text == "National level"
+    assert cleaned.section_path == ("Local level",)
+
+
 def test_clean_blocks_removes_empty_duplicate_and_repeated_content():
     blocks = tuple(
         Block("Annual Report", page_number=page)

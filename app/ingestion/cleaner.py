@@ -7,6 +7,8 @@ from app.ingestion.parsers.base import Block
 
 
 _OCR_REPLACEMENTS = {
+    # PostgreSQL cannot store NUL. PDFs use it for unmapped glyphs, often spaces.
+    "\x00": " ",
     "\ufeff": "",
     "\u00ad": "",
     "\ufffd": "",
@@ -88,7 +90,9 @@ def remove_duplicate_blocks(blocks: Iterable[Block]) -> tuple[Block, ...]:
             Block(
                 text=text,
                 kind=block.kind,
-                section_path=block.section_path,
+                section_path=tuple(
+                    title.replace("\x00", " ") for title in block.section_path
+                ),
                 page_number=block.page_number,
                 page_label=block.page_label,
                 line_number=block.line_number,

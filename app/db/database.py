@@ -1,12 +1,15 @@
 import os
+from functools import lru_cache
 
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import Session, sessionmaker
 
-engine = create_engine(os.environ["DATABASE_URL"])
-SessionLocal = sessionmaker(bind=engine)
+
+@lru_cache
+def get_session_factory() -> sessionmaker[Session]:
+    return sessionmaker(bind=create_engine(os.environ["DATABASE_URL"]))
 
 
 def get_db():
-    with SessionLocal() as session:
+    with get_session_factory()() as session:
         yield session

@@ -3,9 +3,11 @@ import logging
 
 from fastapi import FastAPI
 
+from app.api.search import router as search_router
 from app.core.logging import configure_logging
 
 app = FastAPI()
+app.include_router(search_router)
 
 
 @app.get("/health")
